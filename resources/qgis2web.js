@@ -4,12 +4,15 @@ var map = new ol.Map({
     renderer: 'canvas',
     layers: layersList,
     view: new ol.View({
-         maxZoom: 28, minZoom: 1
+         maxZoom: 28, minZoom: 1, projection: new ol.proj.Projection({
+            code: 'EPSG:4326',
+            //extent: [117.397651, -8.539241, 117.461800, -8.396286],
+            units: 'degrees'})
     })
 });
 
 //initial view - epsg:3857 coordinates if not "Match project CRS"
-map.getView().fit([13132465.499126, -991196.456368, 13171798.071759, -964977.193913], map.getSize());
+map.getView().fit([117.424234, -8.496900, 117.437666, -8.486753], map.getSize());
 
 //full zooms only
 map.getView().setProperties({constrainResolution: true});
@@ -178,7 +181,7 @@ function createPopupField(currentFeature, currentFeatureKeys, layer) {
                 popupField += '<strong>' + layer.get('fieldAliases')[currentFeatureKeys[i]] + '</strong><br />';
             }
             if (layer.get('fieldImages')[currentFeatureKeys[i]] != "ExternalResource") {
-				popupField += (currentFeature.get(currentFeatureKeys[i]) != null ? autolinker.link(currentFeature.get(currentFeatureKeys[i]).toLocaleString()) + '</td>' : '');
+				popupField += (currentFeature.get(currentFeatureKeys[i]) != null ? autolinker.link(currentFeature.get(currentFeatureKeys[i]).toString()) + '</td>' : '');
 			} else {
 				var fieldValue = currentFeature.get(currentFeatureKeys[i]);
 				if (/\.(gif|jpg|jpeg|tif|tiff|png|avif|webp|svg)$/i.test(fieldValue)) {
@@ -188,7 +191,7 @@ function createPopupField(currentFeature, currentFeatureKeys, layer) {
 				} else if (/\.(mp3|wav|ogg|aac|flac)$/i.test(fieldValue)) {
                     popupField += (fieldValue != null ? '<audio controls><source src="images/' + fieldValue.replace(/[\\\/:]/g, '_').trim() + '" type="audio/mpeg">Il tuo browser non supporta il tag audio.</audio></td>' : '');
                 } else {
-					popupField += (fieldValue != null ? autolinker.link(fieldValue.toLocaleString()) + '</td>' : '');
+					popupField += (fieldValue != null ? autolinker.link(fieldValue.toString()) + '</td>' : '');
 				}
 			}
             popupText += '<tr>' + popupField + '</tr>';
@@ -513,8 +516,8 @@ var bottomRightContainerDiv = document.getElementById('bottom-right-container')
 //layer search
 
 var searchLayer = new SearchLayer({
-    layer: lyr_titikdaripenduduk_2,
-    colName: 'name',
+    layer: lyr_Bangunan_Penduduk5204_bangunan_regsosek2022__final_bangunan_reg_202315204_2,
+    colName: 'nama',
     zoom: 10,
     collapsed: true,
     map: map,
